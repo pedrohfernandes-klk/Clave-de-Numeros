@@ -477,3 +477,35 @@ body.page-home :is(#servicos,#services,#razoes,#reasons){background:linear-gradi
 body .footer h4{color:#28559c}
 /* Sem JavaScript, nada fica esbatido à espera da animação. */
 @media(scripting:none){.reveal{opacity:1!important;transform:none!important}}
+
+/* ==========================================================================
+   v31 · Toque final: tipografia em movimento, microinterações e mudança de página suave
+   ========================================================================== */
+body :is(p,li,dd,blockquote){text-wrap:pretty}
+body :is(h1,h2,h3){text-wrap:balance}
+body.page-home .hero h1{font-size:clamp(2.5rem,7.4vw,4.7rem);line-height:1.02}
+.hero h1 .accent{background-image:linear-gradient(92deg,var(--blue),var(--teal) 42%,var(--pink) 72%,var(--blue));background-size:230% 100%;background-position:0 50%}
+
+@media(prefers-reduced-motion:no-preference){
+  /* Mudança de página com transição, nos navegadores que a suportam. */
+  @view-transition{navigation:auto}
+  @keyframes cn-vt-out{to{opacity:0;translate:0 -10px}}
+  @keyframes cn-vt-in{from{opacity:0;translate:0 16px}}
+  ::view-transition-old(root){animation:cn-vt-out .18s ease-in both}
+  ::view-transition-new(root){animation:cn-vt-in .34s cubic-bezier(.2,.65,.25,1) both}
+  .site-header{view-transition-name:site-header}
+
+  /* Abertura: o texto sobe em sequência, sem nunca ficar escondido. */
+  @keyframes cn-rise{from{opacity:.35;translate:0 .55em}to{opacity:1;translate:0 0}}
+  :is(.hero,.page-hero) .kicker{animation:cn-rise .55s var(--ease-out) both}
+  :is(.hero,.page-hero) h1{animation:cn-rise .7s var(--ease-out) .06s both}
+  :is(.hero,.page-hero) .lede{animation:cn-rise .7s var(--ease-out) .14s both}
+  :is(.hero,.page-hero) .actions{animation:cn-rise .7s var(--ease-out) .22s both}
+  .hero .micro-proof{animation:cn-rise .7s var(--ease-out) .3s both}
+  @keyframes cn-shine{to{background-position:100% 50%}}
+  .hero h1 .accent{animation:cn-shine 7s ease-in-out infinite alternate}
+}
+/* Realce que acompanha o ponteiro nos cartões. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  body :is(.service-card,.reason,.post-card):hover{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),var(--c-soft,var(--blue-soft)),transparent 75%)}
+}
