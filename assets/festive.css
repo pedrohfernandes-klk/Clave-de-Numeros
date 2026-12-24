@@ -1,0 +1,61 @@
+/* Faixa de Boas Festas da página inicial.
+   Fica visível até à data em data-festive-until (script junto à faixa).
+   Depois dessa data, a faixa e este ficheiro podem ser removidos. */
+.season-banner{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0f1a33}
+.season-banner[hidden]{display:none}
+.season-banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--teal),var(--pink))}
+
+/* Céu: aurora nas cores da marca e duas camadas de neve fina */
+.season-sky{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.season-sky::before{content:"";position:absolute;inset:-70% -12%;background:radial-gradient(36% 46% at 16% 62%,rgba(47,181,196,.5),transparent 70%),radial-gradient(34% 46% at 58% 36%,rgba(53,105,184,.8),transparent 72%),radial-gradient(28% 42% at 90% 66%,rgba(224,80,143,.4),transparent 70%);filter:blur(26px)}
+.season-sky i{position:absolute;left:0;right:0;bottom:0}
+.season-sky i:nth-of-type(1){top:-160px;background:radial-gradient(circle at 14px 22px,rgba(255,255,255,.9) 0 1.2px,transparent 2px),radial-gradient(circle at 71px 96px,rgba(255,255,255,.7) 0 1px,transparent 1.8px),radial-gradient(circle at 118px 58px,rgba(255,255,255,.8) 0 1.4px,transparent 2.2px),radial-gradient(circle at 150px 130px,rgba(255,255,255,.6) 0 1px,transparent 1.8px);background-size:160px 160px}
+.season-sky i:nth-of-type(2){top:-240px;background:radial-gradient(circle at 30px 40px,rgba(255,255,255,.5) 0 2px,transparent 3px),radial-gradient(circle at 170px 150px,rgba(255,255,255,.42) 0 1.6px,transparent 2.6px),radial-gradient(circle at 110px 210px,rgba(255,255,255,.46) 0 2.3px,transparent 3.3px);background-size:240px 240px}
+.season-spark{position:absolute;width:18px;height:18px;fill:#9fe9f0}
+.season-spark.s1{left:5%;top:18%}
+.season-spark.s2{left:46%;top:14%;width:12px;height:12px;fill:#f9b4d2}
+.season-spark.s3{right:30%;bottom:16%;width:14px;height:14px;fill:#fff}
+
+.season-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 40px;width:min(100% - 40px,var(--max));margin-inline:auto;padding:22px 64px 25px 0}
+.season-tag{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;font-family:var(--font-mono);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9fe9f0}
+.season-tag svg{width:13px;height:13px;fill:currentColor}
+.season-title{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,4.4vw,2.7rem);letter-spacing:-.025em;line-height:1.05}
+.season-title span{display:inline-block}
+.season-title span:last-child{background:linear-gradient(92deg,#9fe9f0,#f9b4d2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.season-text{margin:8px 0 0;max-width:60ch;font-size:1.04rem;line-height:1.45;color:rgba(255,255,255,.93)}
+
+/* O ano em algarismos de contorno: o último dígito roda de 6 para 7 */
+.season-year{display:flex;margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(3.6rem,8.5vw,6rem);line-height:1.1;color:rgba(255,255,255,.1);-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+.season-year>span{display:block;height:1.1em;padding-inline:.02em;overflow:hidden}
+.season-roll b{display:block;height:1.1em;font-weight:inherit;translate:0 -100%}
+
+.season-close{position:absolute;top:12px;right:14px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.32);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;transition:background .2s,rotate .3s}
+.season-close:hover{background:rgba(255,255,255,.22);rotate:90deg}
+.season-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+@media(max-width:760px){
+  .season-inner{grid-template-columns:minmax(0,1fr);padding:18px 0 22px}
+  .season-year{position:absolute;right:64px;top:10px;z-index:-1;font-size:2.8rem;opacity:.5}
+  .season-text{font-size:.98rem}
+  .season-spark.s2{left:auto;right:8%;top:auto;bottom:14%}
+  .season-spark.s3{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes season-drift{from{translate:-5% -4%}to{translate:5% 5%}}
+  .season-sky::before{animation:season-drift 13s ease-in-out infinite alternate}
+  @keyframes season-fall-a{to{translate:0 160px}}
+  @keyframes season-fall-b{to{translate:0 240px}}
+  .season-sky i:nth-of-type(1){animation:season-fall-a 13s linear infinite}
+  .season-sky i:nth-of-type(2){animation:season-fall-b 9s linear infinite}
+  @keyframes season-twinkle{0%,100%{scale:.5;opacity:.3;rotate:0deg}50%{scale:1;opacity:1;rotate:45deg}}
+  .season-spark{animation:season-twinkle 3s ease-in-out infinite}
+  .season-spark.s2{animation-duration:3.8s;animation-delay:.6s}
+  .season-spark.s3{animation-duration:4.4s;animation-delay:1.2s}
+  @keyframes season-rise{from{opacity:.25;translate:0 .7em}to{opacity:1;translate:0 0}}
+  .season-tag{animation:season-rise .6s cubic-bezier(.2,.65,.25,1) both}
+  .season-title span{animation:season-rise .7s cubic-bezier(.2,.65,.25,1) .1s both}
+  .season-title span:last-child{animation-delay:.24s}
+  .season-text{animation:season-rise .7s cubic-bezier(.2,.65,.25,1) .38s both}
+  @keyframes season-roll{from{translate:0 0}to{translate:0 -100%}}
+  .season-roll b{animation:season-roll 1.2s cubic-bezier(.3,1.3,.4,1) 1.1s both}
+}
