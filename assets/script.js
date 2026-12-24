@@ -95,7 +95,7 @@ if (pageIndex) {
     entries.forEach((entry) => { if (entry.target.getBoundingClientRect().top <= line) active = entry; });
     if (active === current) return;
     current?.link.removeAttribute('aria-current'); current = active;
-    if (!current) return;
+    if (!current) { strip.scrollTo({ left: 0, behavior: reduced ? 'auto' : 'smooth' }); return; }
     current.link.setAttribute('aria-current', 'location');
     strip.scrollTo({ left: current.link.offsetLeft - (strip.clientWidth - current.link.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
   };

@@ -501,3 +501,11 @@ body.page-home .hero h1{font-size:clamp(2.5rem,7.4vw,4.7rem);line-height:1.02}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   body :is(.service-card,.reason,.post-card):hover{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),var(--c-soft,var(--blue-soft)),transparent 75%)}
 }
+
+/* Correções da revisão final */
+.nowrap{white-space:nowrap}
+/* Índice da página: todos os itens cabem em ecrãs largos; folga no fim quando há deslocamento. */
+.page-index-links{padding-right:20px}
+@media(min-width:1000px){.page-index a{padding:0 9px}}
+/* Separadores longos no telemóvel: a segunda parte passa para a linha de baixo, sem partir palavras. */
+@media(max-width:760px){body .tab-index .tab{flex-wrap:wrap;white-space:nowrap;row-gap:2px;max-width:100%}}
