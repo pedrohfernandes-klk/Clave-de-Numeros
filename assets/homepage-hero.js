@@ -12,10 +12,10 @@
   const OPENING = Object.freeze({
     documents: { x: -18, y: 12, rotate: -1.5, scale: 1, opacity: 0.88 },
     frame: { x: 0, y: 6, rotate: 0, scale: 0.992, opacity: 0.96 },
-    rows: { x: 14, y: 0, rotate: 0, scale: 1, opacity: 0.58 },
-    connectors: { x: 12, y: 0, rotate: 0, scale: 0.72, opacity: 0.22 },
-    validation: { x: 0, y: 12, rotate: 0, scale: 0.82, opacity: 0.12 },
-    signals: { x: 8, y: -6, rotate: 0, scale: 0.94, opacity: 0.4 }
+    rows: { x: 14, y: 0, rotate: 0, scale: 1, opacity: 0.9 },
+    connectors: { x: 12, y: 0, rotate: 0, scale: 0.92, opacity: 0.85 },
+    validation: { x: 0, y: 12, rotate: 0, scale: 0.92, opacity: 0.9 },
+    signals: { x: 8, y: -6, rotate: 0, scale: 0.97, opacity: 0.9 }
   });
 
   const FINAL = Object.freeze({ x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 });

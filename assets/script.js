@@ -19,9 +19,15 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav-links');
-if (toggle && nav) toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); });
+if (toggle && nav) {
+  const english = document.documentElement.lang.startsWith('en'); const closedLabel = toggle.textContent;
+  const setMenu = (open) => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.textContent = open ? (english ? 'Close' : 'Fechar') : closedLabel; };
+  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); } });
+  document.addEventListener('click', (event) => { if (nav.classList.contains('open') && !nav.contains(event.target) && !toggle.contains(event.target)) setMenu(false); });
+}
 
-const reveals = document.querySelectorAll('.reveal');
+const reveals = document.querySelectorAll('.reveal,.tab-index');
 if (!reduced && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); } }), { threshold: .12 });
   reveals.forEach((element) => io.observe(element));
@@ -76,4 +82,47 @@ if (siteHeader) {
   const shade = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 6);
   document.addEventListener('scroll', shade, { passive: true });
   shade();
+}
+
+/* Índice da página: assinala a secção que está a ser lida. */
+const pageIndex = document.querySelector('[data-page-index]');
+if (pageIndex) {
+  const strip = pageIndex.querySelector('.page-index-links');
+  const entries = [...strip.querySelectorAll('a')].map((link) => ({ link, target: document.getElementById(link.hash.slice(1)) })).filter((entry) => entry.target);
+  let current = null;
+  const mark = () => {
+    const line = pageIndex.getBoundingClientRect().bottom + window.innerHeight * .22; let active = null;
+    entries.forEach((entry) => { if (entry.target.getBoundingClientRect().top <= line) active = entry; });
+    if (active === current) return;
+    current?.link.removeAttribute('aria-current'); current = active;
+    if (!current) return;
+    current.link.setAttribute('aria-current', 'location');
+    strip.scrollTo({ left: current.link.offsetLeft - (strip.clientWidth - current.link.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  document.addEventListener('scroll', mark, { passive: true }); window.addEventListener('resize', mark); mark();
+}
+
+/* Voltar ao topo e botão de contacto do telemóvel. */
+(() => {
+  const english = document.documentElement.lang.startsWith('en');
+  const top = document.createElement('a'); top.className = 'to-top'; top.href = '#'; top.textContent = '↑'; top.setAttribute('aria-label', english ? 'Back to top' : 'Voltar ao topo');
+  document.body.appendChild(top);
+  const cta = document.querySelector('.mobile-cta'); const hero = document.querySelector('.hero,.page-hero'); const closing = document.querySelector('.closing');
+  const update = () => {
+    top.classList.toggle('is-on', window.scrollY > window.innerHeight * 1.2);
+    if (cta && hero) cta.classList.toggle('is-off', hero.getBoundingClientRect().bottom > window.innerHeight * .5 || Boolean(closing && closing.getBoundingClientRect().top < window.innerHeight * .8));
+  };
+  document.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+})();
+
+/* Números-chave: contagem breve quando entram no ecrã. O valor final já está no HTML. */
+if (!reduced && 'IntersectionObserver' in window) {
+  const counter = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    counter.unobserve(entry.target);
+    const node = entry.target; const finalText = node.textContent; const end = Number(finalText); const from = end > 1000 ? end - 25 : 0; const begin = performance.now();
+    const tick = (now) => { const p = Math.min(1, (now - begin) / 900); node.textContent = p < 1 ? String(Math.round(from + (end - from) * (1 - (1 - p) ** 3))) : finalText; if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  document.querySelectorAll('.stat-strip .stat b').forEach((node) => { if (/^\d+$/.test(node.textContent)) counter.observe(node); });
 }
