@@ -8,6 +8,7 @@ Este guia explica como a equipa edita o site sem conhecimentos técnicos avança
 /index.html          → redireciona de forma relativa para /pt/; compatível com GitHub Pages
 /robots.txt          → instruções para motores de busca
 /sitemap.xml         → mapa do site (atualizar ao publicar artigos)
+/_config.yml         → lista do que não é publicado (ficheiros internos)
 /assets/             → estilos, script, logótipos e imagens (raramente se edita)
 /pt/                 → TODO o conteúdo em português
    index.html        → homepage
@@ -92,6 +93,10 @@ Quando as versões ES/EN/FR estiverem traduzidas por localização editorial (nu
 - [ ] Navegação por teclado testada (Tab percorre tudo, focus visível)
 - [ ] Política de Privacidade e Aviso Legal publicados (links do rodapé)
 
+
+## Ficheiros internos (não vão para o site)
+
+Este guia, o `DEPLOY-GITHUB.md` e as pastas `docs/`, `tests/` e `worker/` são material de trabalho: ficam no repositório, que é público no GitHub, mas não são publicados no domínio. A lista está em `_config.yml`, na raiz, e abrange também qualquer ficheiro `.md`. Ao criar uma nova pasta interna, acrescentá-la a essa lista. Não criar um ficheiro `.nojekyll` na raiz: com ele, a lista deixa de ter efeito.
 
 ## Publicação no GitHub Pages
 

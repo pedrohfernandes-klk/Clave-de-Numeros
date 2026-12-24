@@ -1,0 +1,14 @@
+# Publicação no GitHub Pages: o que NÃO vai para o site.
+#
+# Os ficheiros e pastas abaixo são material de trabalho. Continuam no
+# repositório (que é público no GitHub), mas não são publicados no domínio.
+# - Ao criar uma nova pasta interna, acrescentá-la a esta lista.
+# - Não criar um ficheiro .nojekyll na raiz: com ele, esta lista deixa de
+#   ter efeito e tudo volta a ser publicado.
+exclude:
+  - GUIA-DE-EDICAO.md
+  - DEPLOY-GITHUB.md
+  - "*.md"
+  - docs/
+  - tests/
+  - worker/

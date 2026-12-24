@@ -11,7 +11,7 @@ A pasta `/pt/` **não é um problema**. O GitHub Pages precisa apenas de um `ind
 
 1. Criar um repositório novo no GitHub.
 2. Descompactar o ZIP e carregar **o conteúdo da pasta**, não a pasta exterior.
-3. Confirmar que `index.html`, `404.html`, `.nojekyll`, `assets/` e `pt/` ficam na raiz do repositório.
+3. Confirmar que `index.html`, `404.html`, `_config.yml`, `assets/` e `pt/` ficam na raiz do repositório.
 4. No GitHub, abrir **Settings → Pages**.
 5. Em **Build and deployment**, escolher **Deploy from a branch**.
 6. Seleccionar a branch `main` e a pasta `/(root)`.
@@ -22,12 +22,19 @@ A pasta `/pt/` **não é um problema**. O GitHub Pages precisa apenas de um `ind
 ```text
 index.html
 404.html
-.nojekyll
+_config.yml
 assets/
 pt/
 robots.txt
 sitemap.xml
 ```
+
+## Ficheiros internos fora do site
+
+O `_config.yml` da raiz indica ao GitHub Pages o que não deve publicar: este ficheiro, o `GUIA-DE-EDICAO.md`, qualquer outro `.md` e as pastas `docs/`, `tests/` e `worker/`. Esse material continua no repositório, que é público no GitHub, mas deixa de estar acessível no domínio.
+
+- Ao criar uma nova pasta interna, acrescentá-la à lista `exclude` do `_config.yml`.
+- Não criar um ficheiro `.nojekyll` na raiz: com ele, a lista deixa de ter efeito e tudo volta a ser publicado.
 
 ## Antes da publicação definitiva
 
