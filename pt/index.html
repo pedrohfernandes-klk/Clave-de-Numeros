@@ -13,15 +13,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600&family=IBM+Plex+Mono:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/styles.css?v=20261224b"><link rel="stylesheet" href="../assets/visual-system.css?v=20261224b"><link rel="stylesheet" href="../assets/homepage.css">
+<link rel="stylesheet" href="../assets/styles.css?v=20261224c"><link rel="stylesheet" href="../assets/visual-system.css?v=20261224c"><link rel="stylesheet" href="../assets/homepage.css">
+<link rel="stylesheet" href="../assets/festive.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AccountingService","name":"Clave de Números - Consultoria e Gestão Unipessoal Lda","description":"Serviços de contabilidade, consultoria fiscal e gestão para empresas, Empresários em Nome Individual, trabalhadores independentes e negócios online.","address":{"@type":"PostalAddress","streetAddress":"Rua Cidade de Ponta Delgada, Loja 136","postalCode":"2870-261","addressLocality":"Montijo","addressCountry":"PT"},"email":"geral@clavedenumeros.pt","telephone":"+351210860020","url":"https://www.clavedenumeros.pt/pt/","foundingDate":"2013","taxID":"510074391","areaServed":"Portugal","knowsLanguage":["pt-PT"]}
 </script>
 </head>
 <body class="page-home visual-ready">
 <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
-<aside class="festive-banner" data-festive-until="2027-01-02T00:00:00Z" aria-label="Boas Festas" hidden><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg><b>Boas Festas!</b> <span>A equipa da Clave de Números deseja-lhe um feliz Natal e um excelente 2027.</span></p></aside>
-<script>(()=>{const b=document.querySelector('[data-festive-until]');if(b&&Date.now()<Date.parse(b.dataset.festiveUntil))b.hidden=false})()</script>
+<aside class="season-banner" data-festive-until="2027-01-02T00:00:00Z" aria-label="Boas Festas" hidden>
+<div class="season-sky" aria-hidden="true"><i></i><i></i><svg class="season-spark s1" viewBox="0 0 24 24"><path d="M12 1c.8 6.6 4.4 10.2 11 11-6.6.8-10.2 4.4-11 11-.8-6.6-4.4-10.2-11-11 6.6-.8 10.2-4.4 11-11z"/></svg><svg class="season-spark s2" viewBox="0 0 24 24"><path d="M12 1c.8 6.6 4.4 10.2 11 11-6.6.8-10.2 4.4-11 11-.8-6.6-4.4-10.2-11-11 6.6-.8 10.2-4.4 11-11z"/></svg><svg class="season-spark s3" viewBox="0 0 24 24"><path d="M12 1c.8 6.6 4.4 10.2 11 11-6.6.8-10.2 4.4-11 11-.8-6.6-4.4-10.2-11-11 6.6-.8 10.2-4.4 11-11z"/></svg></div>
+<div class="season-inner"><div class="season-copy"><p class="season-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.8 6.6 4.4 10.2 11 11-6.6.8-10.2 4.4-11 11-.8-6.6-4.4-10.2-11-11 6.6-.8 10.2-4.4 11-11z"/></svg>Natal · Ano Novo</p><p class="season-title"><span>Boas</span> <span>Festas!</span></p><p class="season-text">A equipa da Clave de Números deseja-lhe um feliz Natal e um excelente 2027.</p></div><p class="season-year" aria-hidden="true"><span>202</span><span class="season-roll"><b>6</b><b>7</b></span></p></div>
+<button class="season-close" type="button" aria-label="Fechar mensagem de Boas Festas">×</button>
+</aside>
+<script>(()=>{const b=document.querySelector('[data-festive-until]');if(!b)return;let off=false;try{off=sessionStorage.getItem('cn-festas')==='0'}catch(e){}if(!off&&Date.now()<Date.parse(b.dataset.festiveUntil))b.hidden=false;const c=b.querySelector('.season-close');if(c)c.addEventListener('click',()=>{b.hidden=true;try{sessionStorage.setItem('cn-festas','0')}catch(e){}})})()</script>
 <header class="site-header">
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="Clave de Números — Início"><img src="../assets/logoicon.png" alt="" width="44" height="44"><span><b>Clave de Números</b><small>Consultoria e Gestão</small></span></a>
@@ -171,7 +176,7 @@
   <div class="container legal"><span>© 2026 Clave de Números — Consultoria e Gestão Unipessoal Lda</span><span><a href="privacidade.html">Política de Privacidade</a> · <a href="aviso-legal.html">Aviso Legal</a></span></div>
 </footer>
 <a class="mobile-cta" href="contactos.html">Fale connosco</a>
-<script src="../assets/script.js?v=20261224b" defer></script>
+<script src="../assets/script.js?v=20261224c" defer></script>
 <script src="../assets/homepage-hero.js" defer></script>
 </body>
 </html>

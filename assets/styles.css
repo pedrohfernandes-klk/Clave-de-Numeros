@@ -234,14 +234,6 @@ body.page-guides #guias-essenciais .service-card:hover .guide-thumb,
 .faq details[open]{box-shadow:var(--nm-in-sm)}
 .faq-categories .cta.ghost.active{background:var(--blue-soft);box-shadow:var(--nm-in-sm)}
 
-/* Faixa de Boas Festas (página inicial). Só aparece até à data em data-festive-until. */
-.festive-banner{color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='40'%3E%3Cpath d='M0 2Q60 26 120 2Q180 26 240 2' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='1.5'/%3E%3Cpath d='M30 11v5' stroke='%23fff' stroke-opacity='.6' stroke-width='3'/%3E%3Cellipse cx='30' cy='23' rx='6' ry='8' fill='%23ff7db3'/%3E%3Cpath d='M60 14v5' stroke='%23fff' stroke-opacity='.6' stroke-width='3'/%3E%3Cellipse cx='60' cy='26' rx='6' ry='8' fill='%23ffd166'/%3E%3Cpath d='M90 11v5' stroke='%23fff' stroke-opacity='.6' stroke-width='3'/%3E%3Cellipse cx='90' cy='23' rx='6' ry='8' fill='%236fe0ea'/%3E%3Cpath d='M150 11v5' stroke='%23fff' stroke-opacity='.6' stroke-width='3'/%3E%3Cellipse cx='150' cy='23' rx='6' ry='8' fill='%23ffd166'/%3E%3Cpath d='M180 14v5' stroke='%23fff' stroke-opacity='.6' stroke-width='3'/%3E%3Cellipse cx='180' cy='26' rx='6' ry='8' fill='%23ff7db3'/%3E%3Cpath d='M210 11v5' stroke='%23fff' stroke-opacity='.6' stroke-width='3'/%3E%3Cellipse cx='210' cy='23' rx='6' ry='8' fill='%23fff'/%3E%3C/svg%3E") center top/240px 40px repeat-x,linear-gradient(100deg,#14213d 0%,#2a57a0 55%,#17707c 100%)}
-.festive-banner[hidden]{display:none}
-.festive-banner p{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;width:min(100% - 40px,var(--max));margin-inline:auto;padding:48px 0 22px;text-align:center;font-size:1.06rem;line-height:1.45}
-.festive-banner b{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;line-height:1.1}
-.festive-banner svg{width:32px;height:32px;margin-right:-6px;fill:none;stroke:#8fe6ee;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:760px){.festive-banner p{padding:46px 0 18px;font-size:1rem}.festive-banner span{flex-basis:100%}}
-
 /* Ícones centrados nos círculos da abertura. */
 .micro-proof .ib{display:inline-grid;place-items:center;gap:0}
 .micro-proof .ib-teal{color:#17707c}.micro-proof .ib-pink{color:var(--pink-ink)}.micro-proof .ib-blue{color:var(--blue)}
