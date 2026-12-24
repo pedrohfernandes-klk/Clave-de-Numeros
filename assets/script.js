@@ -126,3 +126,22 @@ if (!reduced && 'IntersectionObserver' in window) {
   }), { threshold: .6 });
   document.querySelectorAll('.stat-strip .stat b').forEach((node) => { if (/^\d+$/.test(node.textContent)) counter.observe(node); });
 }
+
+/* Realce que acompanha o ponteiro nos cartões. */
+if (!reduced && window.matchMedia('(hover: hover)').matches) {
+  document.addEventListener('pointermove', (event) => {
+    const card = event.target instanceof Element ? event.target.closest('.service-card,.reason,.post-card') : null;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${Math.round(event.clientX - rect.left)}px`);
+    card.style.setProperty('--my', `${Math.round(event.clientY - rect.top)}px`);
+  }, { passive: true });
+}
+
+/* Páginas internas carregadas com antecedência quando o visitante aponta para a ligação. */
+if (typeof HTMLScriptElement.supports === 'function' && HTMLScriptElement.supports('speculationrules')) {
+  const rules = document.createElement('script');
+  rules.type = 'speculationrules';
+  rules.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+  document.head.appendChild(rules);
+}
