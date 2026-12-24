@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" aria-hidden="true" focusable="false">
   <style>
     [data-hero-layer]{transform-box:fill-box;transform-origin:center;will-change:transform,opacity}
+    @media (prefers-reduced-motion:no-preference){
+      @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+      .bar{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.75,.25,1) both}
+      .b2{animation-delay:.15s}.b3{animation-delay:.3s}.b4{animation-delay:.45s}
+    }
   </style>
   <g data-hero-layer="documents">
     <g transform="translate(40 90) rotate(-4 220 140)">
@@ -35,10 +40,10 @@
   </g>
   <g data-hero-layer="connectors">
     <g transform="translate(60 110)">
-      <rect x="272" y="138" width="24" height="42" rx="5" fill="#f3a9c8"/>
-      <rect x="306" y="118" width="24" height="62" rx="5" fill="#86d5de"/>
-      <rect x="340" y="98" width="24" height="82" rx="5" fill="#7fa3d8"/>
-      <rect x="374" y="74" width="24" height="106" rx="5" fill="#3569b8"/>
+      <rect class="bar b1" x="272" y="138" width="24" height="42" rx="5" fill="#f3a9c8"/>
+      <rect class="bar b2" x="306" y="118" width="24" height="62" rx="5" fill="#86d5de"/>
+      <rect class="bar b3" x="340" y="98" width="24" height="82" rx="5" fill="#7fa3d8"/>
+      <rect class="bar b4" x="374" y="74" width="24" height="106" rx="5" fill="#3569b8"/>
       <line x1="264" y1="184" x2="406" y2="184" stroke="#9fb1cb" stroke-width="2" stroke-linecap="round"/>
     </g>
   </g>
