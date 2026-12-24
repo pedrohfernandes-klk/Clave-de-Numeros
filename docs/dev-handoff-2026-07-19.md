@@ -73,9 +73,10 @@ Arquivos principais:
 - `assets/equipa/isabel-photo.css`
 - `assets/equipa/gisela-photo.css`
 - `assets/equipa/ana-photo.css`
-- `assets/equipa/tatiana-photo.css`
 
 ## Equipa e textos atuais
+
+> Nota de 24/12/2026: a equipa passou a três pessoas. O quarto perfil e a respetiva fotografia foram retirados do site; as referências a quatro fotografias ou quatro perfis da equipa neste documento descrevem o estado em julho de 2026.
 
 ### Isabel Monteiro
 
@@ -106,14 +107,6 @@ Cargo:
 `Administrativa de Contabilidade`
 
 Foco: ENI, trabalhadores independentes, IRS, organização documental e obrigações fiscais.
-
-### Tatiana dos Santos
-
-Cargo:
-
-`Assistente Administrativa`
-
-Foco: gestão documental, tarefas administrativas e comunicações do dia a dia.
 
 ## Fotografias da equipa
 

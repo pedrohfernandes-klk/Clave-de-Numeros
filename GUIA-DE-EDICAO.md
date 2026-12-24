@@ -59,6 +59,18 @@ O formulário precisa de um serviço externo de receção (o site é estático).
 - Equipa: guardar em `/assets/equipa/` em formato WebP, ~440×550 px, e seguir as instruções no comentário `✏️ EDITAR EQUIPA` em `sobre.html`. Todas as imagens devem ter `alt` descritivo e `width`/`height` definidos.
 - Proibido: fotografia de stock, calculadoras, apertos de mão, escritórios genéricos.
 
+## Equipa (página «Sobre nós»)
+
+Cada pessoa é um bloco `<article class="member team-profile-card …">` em `pt/sobre.html` e `en/about.html`. Para acrescentar ou retirar alguém, copiar ou apagar o bloco inteiro nas duas línguas e manter `data-team-index` e `data-team-open` numerados por ordem, a partir de 0. Atualizar também o número de pessoas na faixa de números (páginas iniciais e «Sobre nós», em PT e EN), os textos que o referem e `tests/test_about_consistency.py`. A grelha está desenhada para três cartões por linha.
+
+## Índice «Nesta página» (Serviços, Sobre nós e Guias)
+
+A barra por baixo da abertura é o bloco `<nav class="page-index">`. Cada ligação aponta para o `id` de uma secção da página. Ao acrescentar, retirar ou renomear uma secção, atualizar a ligação correspondente nas versões PT e EN.
+
+## Faixa de Boas Festas (página inicial)
+
+O bloco `<aside class="season-banner">` em `pt/index.html` e `en/index.html` só aparece até à data indicada em `data-festive-until` (2 de janeiro de 2027, 00h00). Depois dessa data fica escondido sem ser preciso fazer nada. Para a reutilizar noutro ano, alterar a data, os textos e os algarismos do ano. Para a retirar de vez, apagar o bloco, o `<script>` que o segue e a linha que carrega `assets/festive.css`.
+
 ## Idiomas (próxima fase)
 
 Quando as versões ES/EN/FR estiverem traduzidas por localização editorial (nunca tradução automática):
